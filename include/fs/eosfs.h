@@ -15,7 +15,7 @@ struct eosfs_sb {
     uint32_t groups;
     uint32_t group_bitmap;
 
-    uint8_t padding[509];
+    uint8_t padding[494];
 } __attribute__((packed));
 
 // group descriptor
@@ -29,10 +29,10 @@ struct eosfs_gd {
 struct eosfs_dir_entry {
     uint8_t flags;
     char filename[EOSFS_MAX_FILENAME_LEN];
-    struct {
+    //struct {
         uint32_t gid;
         uint32_t bid;
-    } __attribute__((packed)) first_content_block;
+    //} __attribute__((packed)) first_content_block;
     struct {
         uint32_t gid;
         uint32_t bid;

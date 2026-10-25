@@ -104,25 +104,26 @@ bool read_file_eosfs(struct file f, void *ebuffer, uint32_t count, uint32_t skip
         ata_read_sector(f.partition.drive_id, start, (uint16_t *)buffer);
         temp_e = (struct eosfs_dir_entry *)&buffer;
     }
+    printf("Group begin: %d, fcb.bid: %d, fcb.gid: %d\n", start, e->bid, e->gid);
 
     uint32_t q = start;
     uint32_t gid = 0;
-    while (gid != e->first_content_block.gid)
+    while (gid != e->gid)
     {
         ata_read_sector(f.partition.drive_id, start, (uint16_t *)buffer);
         struct eosfs_gd *gd = (struct eosfs_gd *)&buffer;
         q += gd->blocks;
         gid++;
     }
-    start = q + e->first_content_block.bid;
+    start = q + e->bid;
+    printf("content block: %d\n", start);
     ata_read_sector(f.partition.drive_id, start, (uint16_t *)buffer);
 
     struct eosfs_cbh *content_block = (struct eosfs_cbh *)buffer;
     if (!content_block->content_block)
         return false;
 
-    memset(ebuffer, 0, sizeof(ebuffer));
-    ebuffer = (void *)buffer[sizeof(struct eosfs_cbh)];
+    memcpy(ebuffer, buffer + sizeof(struct eosfs_cbh), 512 - sizeof(struct eosfs_cbh));
     
     return true;
 }
