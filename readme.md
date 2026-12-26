@@ -5,9 +5,11 @@ A completely open-source project NOT based on Linux
 ## Current progress
 
 * Partial implementation of the GDT:
+
 ^ Hardcoded GDT and no TSS
 * Master Boot Record (MBR) support
 * Partial implementation of FAT16, Ext2 and EOSFS
+
 ^ FAT16 and Ext2 implementations have an issue I am not able to fix. EOSFS still being designed
 
 ### TODO:
