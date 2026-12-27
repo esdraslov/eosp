@@ -9,6 +9,7 @@
 #include "fs/vfs.h"
 #include "time.h"
 #include "fs/ext2.h"
+#include "helper/disc.h"
 
 static struct file fbuffer[128];
 
@@ -80,11 +81,12 @@ static inline void process_command(char *cmdl)
         printf("help - prints this text\n");
         printf("reboot - reboots the device\n");
         printf("halt - halts the system\n");
-        printf("read <lba> - reads the first sector of lba <lba> and prints the result\n");
+        printf("read <part> <offset> <count> - reads <count> bytes of the partition <part> offseted by <offset>\n");
         printf("write <lba> <text> - does nothing\n");
         printf("fdisk - tool to manage partitions\n");
         printf("mkfs - tool to format partitions\n");
         printf("timedate - gets the time and date\n");
+        printf("cat <part> <filename> - reads the file <filename> in partition <part>");
     } else if (strcmp(cmd, "reboot") == 0)
     {
         reboot();
@@ -93,9 +95,10 @@ static inline void process_command(char *cmdl)
         haltsys();
     } else if (strcmp(cmd, "read") == 0)
     {
-        uint16_t buffer[512];
-        ata_read_sector(atoi(argv[1]), atoi(argv[2]), buffer);
-        dump_sector(buffer);
+        uint8_t buffer[512];
+        partitionid_t part = str_partid(argv[1]);
+        read_disc(buffer, part, atoi(argv[2]), atoi(argv[3]));
+        dump_sector((uint16_t *)buffer);
         /*
         for(int i=0; i<255; i++) my_buffer[i] = 0x4141; // 'AA'
         my_buffer[255] = 0x0000; // Force a strict NULL terminator!

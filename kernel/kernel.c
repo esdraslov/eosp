@@ -7,6 +7,7 @@
 #include "cpu.h"
 #include "atapio.h"
 #include "time.h"
+#include "helper/disc.h"
 
 #if defined(__linux__)
 #error "You are not using a cross-compiler, you will most certainly run into trouble"
@@ -140,6 +141,7 @@ void kernel_main(uint32_t magic, multiboot_info_t *mb)
 		cmdline = "";
 	}
 
+	set_rwmode(DMODE_ATA);
 	terminal_initialize();
 	// Set IDT and GDT
 	__asm__ __volatile__("cli"); // Disable interruptions (maybe important?)

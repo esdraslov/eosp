@@ -4,7 +4,7 @@ LDFLAGS = -m elf_i386
 
 ASM = nasm
 
-SRCS = $(wildcard kernel/*.c) $(wildcard include/*.c) $(wildcard include/fs/*.c)
+SRCS = $(wildcard kernel/*.c) $(wildcard include/*.c) $(wildcard include/fs/*.c) $(wildcard include/helper/*.c)
 OBJS = boot.o isrtable.o asmthings.o  $(SRCS:.c=.o)
 
 all: os.iso

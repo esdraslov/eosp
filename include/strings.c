@@ -25,6 +25,22 @@ void *memcpy(void *dest, const void *src, uint32_t n)
     return dest;
 }
 
+void *memskpcpy(void *dest, const void *src, uint32_t destskip, uint32_t srcskip, uint32_t n)
+{
+    // Cast the void pointers to byte pointers so we can increment them
+    uint8_t *d = (uint8_t *)dest;
+    const uint8_t *s = (const uint8_t *)src;
+    s += srcskip;
+
+    // Copy byte by byte
+    for (uint32_t i = 0; i < n; i++) {
+        d[i] = s[i];
+    }
+
+    // Standard memcpy always returns the original destination pointer
+    return dest;
+}
+
 size_t strlen(const char* str) 
 {
 	size_t len = 0;

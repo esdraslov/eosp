@@ -9,6 +9,8 @@ void *memset(void *s, int c, int n);
 
 void *memcpy(void *dest, const void *src, uint32_t n);
 
+void *memskpcpy(void *dest, const void *src, uint32_t destskip, uint32_t srcskip, uint32_t n);
+
 size_t strlen(const char* str);
 
 void itoa(uint32_t n, char *buffer);
