@@ -128,6 +128,7 @@ bool read_file_eosfs(struct file f, void *ebuffer, uint32_t count, uint32_t skip
     return true;
 }
 
+// working :D
 bool create_file_root_eosfs(char *fname, partitionid_t part)
 {
     uint16_t mbr[256];
@@ -135,5 +136,41 @@ bool create_file_root_eosfs(char *fname, partitionid_t part)
     struct MBRPartition *mbrpart = (struct MBRPartition *)&mbr[223 + part.partition * 8];
 
     uint8_t buffer[512];
-    ata_read_sector(part.drive_id, mbrpart->lba_start, (uint16_t *)buffer);
+
+    // Finds the next available space on the root directory
+    int to_read = mbrpart->lba_start+2;
+    bool end = false;
+    uint16_t off;
+    while (!end)
+    {
+        to_read++;
+        ata_read_sector(part.drive_id, to_read, (uint16_t *)buffer);
+        for (int i = 0;i < 256 / sizeof(struct eosfs_dir_entry);i++)
+        {
+            off = sizeof(struct eosfs_dir_entry) * i;
+
+            struct eosfs_dir_entry *e = (struct eosfs_dir_entry *)&buffer[off];
+
+            if (e->filename[0] == '\0')
+            {
+                end = true;
+                break;
+            }
+            if ((e->content_block || e->group_descriptor) && i == 0)
+            {
+                return false;
+            }
+        }
+    }
+
+    // writes the file metadata
+    // I could just reuse the same entry variable as in the loop but I'm lazy
+    struct eosfs_dir_entry *e = (struct eosfs_dir_entry *)&buffer[off];
+    memset(e, 0, sizeof(struct eosfs_dir_entry));
+
+    strcpy(e->filename, fname);
+    // TODO: Allocate one content block for this file when created
+    // UNLESS flagged not to do so
+    ata_write_sector(part.drive_id, to_read, (uint16_t *)buffer);
+    return true;
 }

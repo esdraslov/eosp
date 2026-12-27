@@ -55,5 +55,6 @@ struct eosfs_cbh {
 void format_partition_eosfs(partitionid_t drive, uint32_t start_lba, struct MBRPartition *part);
 void list_root_dir_eosfs(partitionid_t part, struct file *buff);
 bool read_file_eosfs(struct file f, void *ebuffer, uint32_t count, uint32_t skip);
+bool create_file_root_eosfs(char *fname, partitionid_t part);
 
 #endif

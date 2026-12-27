@@ -97,3 +97,12 @@ void list_root_dir(partitionid_t part, struct file *fbuffer, enum filesystem fs)
         list_root_dir_eosfs(part, fbuffer);
     }
 }
+
+bool create_file_root(partitionid_t part, char *fname, enum filesystem fs)
+{
+    if (fs == eosfs)
+    {
+        return create_file_root_eosfs(fname, part);
+    }
+    return false;
+}

@@ -240,6 +240,11 @@ static inline void process_command(char *cmdl)
         time_t t;
         timestamp_to_time_t(sys_timestamp, &t);
         printf("%d/%d/%d %d:%d:%d\n", t.month, t.day, t.year, t.hours, t.minutes, t.seconds);
+    } else if (strcmp(cmd, "touch") == 0)
+    {
+        partitionid_t part = str_partid(argv[1]);
+        bool res = create_file_root(part, argv[2], eosfs);
+        printf("%s", res ? "File created successfully\n" : "fail\n");
     }
 }   
 #endif
