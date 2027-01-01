@@ -5,6 +5,7 @@
 #include "disk_structs.h"
 #include "vfs.h"
 #include "math.h"
+#include "helper/disc.h"
 #include <stdint.h>
 #define EOSFS_MAX_FILENAME_LEN 64
 #define EOSFS_DIR 1
@@ -56,5 +57,6 @@ void format_partition_eosfs(partitionid_t drive, uint32_t start_lba, struct MBRP
 void list_root_dir_eosfs(partitionid_t part, struct file *buff);
 bool read_file_eosfs(struct file f, void *ebuffer, uint32_t count, uint32_t skip);
 bool create_file_root_eosfs(char *fname, partitionid_t part);
+void write_file_eosfs(struct file f, char *buffer);
 
 #endif

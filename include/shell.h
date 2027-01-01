@@ -9,7 +9,7 @@
 #include "fs/vfs.h"
 #include "time.h"
 #include "fs/ext2.h"
-#include "helper/disc.h"
+#include "helper/disk.h"
 
 static struct file fbuffer[128];
 
@@ -97,7 +97,7 @@ static inline void process_command(char *cmdl)
     {
         uint8_t buffer[512];
         partitionid_t part = str_partid(argv[1]);
-        read_disc(buffer, part, atoi(argv[2]), atoi(argv[3]));
+        read_disk(buffer, part, atoi(argv[2]), atoi(argv[3]));
         dump_sector((uint16_t *)buffer);
         /*
         for(int i=0; i<255; i++) my_buffer[i] = 0x4141; // 'AA'

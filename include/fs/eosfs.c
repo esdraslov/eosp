@@ -1,4 +1,5 @@
 #include "eosfs.h"
+#include "vfs.h"
 #include <stdint.h>
 
 void format_partition_eosfs(partitionid_t drive, uint32_t start_lba, struct MBRPartition *part)
@@ -173,4 +174,14 @@ bool create_file_root_eosfs(char *fname, partitionid_t part)
     // UNLESS flagged not to do so
     ata_write_sector(part.drive_id, to_read, (uint16_t *)buffer);
     return true;
+}
+
+void write_file_eosfs(struct file f, char *buffer)
+{
+    uint16_t ebuffer[256];
+    ata_read_sector(f.partition.drive_id, f.starting_lba, ebuffer);
+    struct eosfs_dir_entry *e = (struct eosfs_dir_entry *)&ebuffer[f.offset];
+
+    if (e->gid == 0)
+    {}
 }

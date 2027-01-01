@@ -7,7 +7,7 @@
 #include "cpu.h"
 #include "atapio.h"
 #include "time.h"
-#include "helper/disc.h"
+#include "helper/disk.h"
 
 #if defined(__linux__)
 #error "You are not using a cross-compiler, you will most certainly run into trouble"
